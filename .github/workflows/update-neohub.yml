@@ -81,6 +81,7 @@ jobs:
         if: steps.check.outputs.update == 'true'
         uses: peter-evans/create-pull-request@v8
         with:
+          token: ${{ secrets.PAT }}
           commit-message: "Update NeoHub image to ${{ steps.latest.outputs.tag }} (v${{ steps.version.outputs.new_version }})"
           title: "Update NeoHub image to ${{ steps.latest.outputs.tag }} (v${{ steps.version.outputs.new_version }})"
           body: |
