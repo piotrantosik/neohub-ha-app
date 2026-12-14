@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.7
+
+- Update NeoHub https://github.com/BrianHumlicek/NeoHub/compare/61a1a0e..17a03ba
+
 ## 0.0.6
 
 - Update NeoHub https://github.com/BrianHumlicek/NeoHub/compare/4604126..61a1a0e - Accesscode/User configuration
