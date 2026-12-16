@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.9
+
+- Update NeoHub https://github.com/BrianHumlicek/NeoHub/compare/c4447bf..6871f3a
+
 ## 0.0.8
 
 - Update NeoHub https://github.com/BrianHumlicek/NeoHub/compare/17a03ba..c4447bf
