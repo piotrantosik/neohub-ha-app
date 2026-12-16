@@ -77,11 +77,19 @@ jobs:
           } > neohub/CHANGELOG.md.tmp
           mv neohub/CHANGELOG.md.tmp neohub/CHANGELOG.md
 
+      - name: Generate GitHub App token
+        id: app-token
+        if: steps.check.outputs.update == 'true'
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+
       - name: Create Pull Request
         if: steps.check.outputs.update == 'true'
         uses: peter-evans/create-pull-request@v8
         with:
-          token: ${{ secrets.PAT }}
+          token: ${{ steps.app-token.outputs.token }}
           commit-message: "Update NeoHub image to ${{ steps.latest.outputs.tag }} (v${{ steps.version.outputs.new_version }})"
           title: "Update NeoHub image to ${{ steps.latest.outputs.tag }} (v${{ steps.version.outputs.new_version }})"
           body: |
@@ -95,3 +103,4 @@ jobs:
             [View changes on upstream](https://github.com/BrianHumlicek/NeoHub/commits/master)
           branch: auto-update/neohub-image
           labels: dependencies
+          reviewers: ${{ github.repository_owner }}
