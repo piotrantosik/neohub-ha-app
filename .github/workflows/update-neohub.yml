@@ -2,7 +2,7 @@ name: Update NeoHub Image
 
 on:
   schedule:
-    - cron: "0 8 * * *"  # Daily at 8:00 UTC
+    - cron: "23 5 * * *"  # Daily at 5:23 UTC = 6:23 CET / 7:23 CEST (off the hour to reduce scheduling delays)
   workflow_dispatch:
 
 jobs:
