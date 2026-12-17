@@ -77,10 +77,9 @@ jobs:
           } > neohub/CHANGELOG.md.tmp
           mv neohub/CHANGELOG.md.tmp neohub/CHANGELOG.md
 
-      # Runs on every run (not only when an update is found) so a broken
-      # GitHub App configuration surfaces on the daily schedule.
       - name: Generate GitHub App token
         id: app-token
+        if: steps.check.outputs.update == 'true'
         uses: actions/create-github-app-token@v3
         with:
           client-id: ${{ vars.APP_CLIENT_ID }}
