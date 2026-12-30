@@ -1,6 +1,6 @@
 ---
 name: NeoHub
-version: "0.0.11"
+version: "0.0.12"
 slug: neohub
 description: "DSC PowerSeries Neo alarm panel management via ITv2/TLink protocol"
 url: "https://github.com/BrianHumlicek/NeoHub"
